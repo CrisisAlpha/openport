@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "PCS Chat Interface",
+  "version": "1.0.0",
+  "description": "Natural-language chat interface for HK Port Community System",
+  "action": {
+    "default_title": "PCS Chat"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://pcs.lscm.hk/*",
+    "*://*.pcs.lscm.hk/*",
+    "*://sys.pcs.gov.hk/*",
+    "*://generativelanguage.googleapis.com/*",
+    "*://dashscope-intl.aliyuncs.com/*",
+    "*://api.deepseek.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://sys.pcs.gov.hk/*",
+        "*://pcs.lscm.hk/*",
+        "*://*.pcs.lscm.hk/*"
+      ],
+      "js": ["src/content.tsx"]
+    }
+  ]
+}
